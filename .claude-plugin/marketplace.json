@@ -1,19 +1,25 @@
 {
   "name": "fiinos-plugins",
   "owner": {
-    "name": "hahnsang",
+    "name": "hahnsangkim",
     "email": "hahnsang.kim@gmail.com"
   },
   "description": "Plugins for solo fleet engineering with Claude Code.",
   "plugins": [
     {
       "name": "agent-harness",
-      "source": "./agent-harness",
+      "source": {
+        "source": "github",
+        "repo": "hahnsangkim/agent-harness"
+      },
       "description": "Per-task four-phase quality loop (Planner -> Generator -> Evaluator -> Documenter, each challenged by Devil's Advocate)."
     },
     {
       "name": "agent-orchestrator",
-      "source": "./agent-orchestrator",
+      "source": {
+        "source": "github",
+        "repo": "hahnsangkim/agent-orchestrator"
+      },
       "description": "Fleet supervisor for N Claude Code sessions across N local repos. Watches CI, routes feedback, escalates blockers."
     }
   ]

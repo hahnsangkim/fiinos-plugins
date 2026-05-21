@@ -4,11 +4,40 @@ Claude Code plugins for solo fleet engineering.
 
 ## Install both
 
+If you only have HTTPS GitHub credentials (no SSH key), first tell git to
+rewrite SSH URLs to HTTPS — Claude Code's plugin installer prefers SSH
+regardless of how the marketplace was added:
+
+```bash
+git config --global url."https://github.com/".insteadOf "git@github.com:"
+```
+
+Then:
+
 ```
 /plugin marketplace add hahnsangkim/fiinos-plugins
 /plugin install agent-harness
 /plugin install agent-orchestrator
 ```
+
+## After installing agent-orchestrator
+
+The orchestrator is a long-running daemon, not a slash command. After install,
+locate the cache path and pip-install it locally so the `orch` CLI is on PATH:
+
+```bash
+# Find where Claude Code cached the plugin
+ls ~/.claude/plugins/cache/*/agent-orchestrator
+pip install -e ~/.claude/plugins/cache/<hash>/agent-orchestrator
+
+# Then use the CLI
+orch init
+orch doctor
+orch start
+```
+
+`agent-harness` is invoked from inside a Claude Code session via `/harness`,
+`/qa`, or `/status` — no separate install step needed.
 
 ## Plugins
 
